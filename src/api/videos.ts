@@ -71,7 +71,7 @@ export async function handlerUploadVideo(cfg: ApiConfig, req: BunRequest) {
   });
 
   // Update the video record with the new URL
-  videoRecord.videoURL = bucketKey;
+  videoRecord.videoURL = `https://${cfg.s3CfDistribution}/${bucketKey}`;
   updateVideo(cfg.db, videoRecord);
 
   return respondWithJSON(200, null);
